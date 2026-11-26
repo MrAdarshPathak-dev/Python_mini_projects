@@ -21,7 +21,7 @@ class OrderItem:
     def __init__(self, product : Product,  quantity : int):
         self.product = product
         if quantity<=0:
-            raise ValueError("Price can not be less than or equal to zero.")
+            raise ValueError("Quantity can not be less than or equal to zero.")
         self.quantity = quantity
         
 
