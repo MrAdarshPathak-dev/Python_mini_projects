@@ -30,7 +30,7 @@ while True:
             print("Right guess!")
             print(f"You won in {attempts} attempts :)")
         else:
-            print(f"Attempts limit exceeded. You lost. Right number was {number}.")
+            print(f"Attempts limit exceeded. You lose. Right number was {number}.")
 
         # to play again
         while True:
