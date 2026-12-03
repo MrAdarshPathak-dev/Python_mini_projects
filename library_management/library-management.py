@@ -8,6 +8,8 @@ class Book:
         availability = "Available" if self.is_available else "Not available"
         return f"{self.title} — {availability}"
 
+
+
 class Member:
     def __init__(self, name : str, member_id : str) -> None:
         self.name = name
@@ -22,6 +24,15 @@ class Library:
         self.books = []
         self.borrowed_book_record = {}   
 
+    def __len__(self):
+        return len(self.books)
+
+    def __iter__(self)->None:
+        return iter(self.books)
+
+    def __contains__(self, item) -> bool:
+        return item in self.books   
+
     def add_book(self, *book : Book) -> None:
         for b in book:
             self.books.append(b)
@@ -35,9 +46,9 @@ class Library:
             raise ValueError("Don't have this book")
         for book in self.books:
             if book.title == title.title:
-                self.borrowed_book_record[title] = member_id
+                self.borrowed_book_record[title.title] = member_id.member_id
                 title.is_available = False
-                title.borrowed_by = self.borrowed_book_record[title]
+                title.borrowed_by = self.borrowed_book_record[title.title]
                 return f"{title.title} given to {member_id}"
              
 
@@ -69,3 +80,8 @@ print(laksha.borrow_book(apeksha,adarsh))
 print(laksha.available_books())
 
 print(laksha.borrowed_book_record)
+for book in laksha:
+    print(book)
+
+print(apeksha in laksha)
+print(len(laksha))
